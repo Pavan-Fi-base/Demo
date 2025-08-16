@@ -38,7 +38,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Accounts' },
   { href: '/transfer', icon: ArrowRightLeft, label: 'Transfer' },
   { href: '/savings-tips', icon: Sparkles, label: 'Savings Tips' },
   { href: '/analytics', icon: BarChart3, label: 'Analytics' },
