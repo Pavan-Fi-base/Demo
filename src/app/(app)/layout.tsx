@@ -18,7 +18,6 @@ import { Logo } from '@/components/logo';
 import {
   ArrowRightLeft,
   BarChart3,
-  ChevronDown,
   LayoutDashboard,
   LogOut,
   Map,
@@ -51,16 +50,11 @@ function UserNav() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-10 w-full justify-start gap-2 px-2">
+         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-8 w-8">
             <AvatarImage src="https://placehold.co/40x40.png" alt="@user" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
-          <div className="text-left">
-            <p className="text-sm font-medium">User</p>
-            <p className="text-xs text-muted-foreground">user@branchbot.com</p>
-          </div>
-          <ChevronDown className="ml-auto h-4 w-4 shrink-0" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
@@ -118,9 +112,6 @@ function MainSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <div className={state === 'collapsed' ? 'w-8' : ''}>
-          <UserNav />
-        </div>
       </SidebarFooter>
     </Sidebar>
   );
@@ -136,6 +127,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex-1">
             {/* Can add breadcrumbs or page title here */}
           </div>
+          <UserNav />
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>
