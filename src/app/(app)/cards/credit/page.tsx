@@ -32,7 +32,7 @@ export default function CreditCardsPage() {
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
-            <div className="rounded-xl bg-gradient-to-br from-primary via-blue-600 to-blue-800 p-6 text-primary-foreground shadow-lg">
+            <div className="mx-auto max-w-md rounded-xl bg-gradient-to-br from-primary via-blue-600 to-blue-800 p-6 text-primary-foreground shadow-lg">
               <div className="flex justify-between">
                 <span className="font-semibold">BranchBot Bank</span>
                 <CreditCard className="h-8 w-8" />
@@ -52,7 +52,7 @@ export default function CreditCardsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card>
                 <CardHeader className="pb-2">
                   <CardDescription>Available Limit</CardDescription>
