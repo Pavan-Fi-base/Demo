@@ -17,9 +17,10 @@ export function Logo({ className }: { className?: string }) {
           className="h-6 w-6"
         >
           <circle cx="12" cy="12" r="10" />
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v20" />
-          <path d="M22 12H2" />
+          <path d="M12 12L7 7" />
+          <path d="M12 12L17 7" />
+          <path d="M12 12L7 17" />
+          <path d="M12 12L17 17" />
         </svg>
       </div>
       <span className="text-xl font-bold tracking-tighter">BranchBot</span>
