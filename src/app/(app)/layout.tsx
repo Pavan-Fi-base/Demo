@@ -52,7 +52,7 @@ function UserNav() {
       <DropdownMenuTrigger asChild>
          <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40.png" alt="@user" data-ai-hint="user avatar" />
+            <AvatarImage src="https://placehold.co/40x40/FF0000/FFFFFF.png" alt="@user" data-ai-hint="user avatar" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </Button>
