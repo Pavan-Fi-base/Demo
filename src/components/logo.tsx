@@ -16,12 +16,12 @@ export function Logo({ className }: { className?: string }) {
           strokeLinejoin="round"
           className="h-6 w-6"
         >
-          <path d="M12 22V12" />
-          <path d="M12 12H2L4.5 20.29A2 2 0 0 1 6.47 22H12" />
-          <path d="M12 12H22L19.5 20.29A2 2 0 0 0 17.53 22H12" />
-          <path d="M12 12V2" />
-          <path d="M12 2L4.5 3.71A2 2 0 0 1 3 5.67V12" />
-          <path d="M12 2L19.5 3.71A2 2 0 0 0 21 5.67V12" />
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2v10" />
+          <path d="M12 12l-6.73 3.82" />
+          <path d="m12 12 6.83 3.88" />
+          <path d="M12 12l-6.96-3.95" />
+          <path d="m12 12 6.96-3.95" />
         </svg>
       </div>
       <span className="text-xl font-bold tracking-tighter">BranchBot</span>
