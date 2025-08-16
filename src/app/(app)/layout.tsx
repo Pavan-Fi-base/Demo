@@ -1,23 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import {
-  SidebarProvider,
-  Sidebar,
-  SidebarHeader,
-  SidebarContent,
-  SidebarFooter,
-  SidebarTrigger,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarInset,
-  useSidebar,
-} from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import {
   ArrowRightLeft,
   BarChart3,
+  CreditCard,
   LayoutDashboard,
   LogOut,
   Map,
@@ -40,6 +28,7 @@ import {
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Accounts' },
   { href: '/transfer', icon: ArrowRightLeft, label: 'Transfer' },
+  { href: '/cards', icon: CreditCard, label: 'Cards' },
   { href: '/savings-tips', icon: Sparkles, label: 'Savings Tips' },
   { href: '/analytics', icon: BarChart3, label: 'Analytics' },
   { href: '/locator', icon: Map, label: 'Locator' },
@@ -51,9 +40,13 @@ function UserNav() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+        <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40/007bff/FFFFFF.png" alt="@user" data-ai-hint="user avatar" />
+            <AvatarImage
+              src="https://placehold.co/40x40/007bff/FFFFFF.png"
+              alt="@user"
+              data-ai-hint="user avatar"
+            />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </Button>
@@ -101,22 +94,26 @@ function MainNav() {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className='flex flex-col min-h-screen'>
+    <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-card px-4 sm:px-6">
         <div className="flex items-center gap-2">
-          <div className='md:hidden'>
-             <MainNav />
+          <div className="md:hidden">
+            <MainNav />
           </div>
           <Logo />
         </div>
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="text-muted-foreground transition-colors hover:text-foreground">
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
               {item.label}
             </a>
           ))}
