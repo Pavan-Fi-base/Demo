@@ -21,6 +21,7 @@ import {
   LayoutDashboard,
   LogOut,
   Map,
+  Menu,
   Sparkles,
   User,
 } from 'lucide-react';
@@ -81,52 +82,48 @@ function UserNav() {
   );
 }
 
-function MainSidebar() {
-  const pathname = usePathname();
-  const { state } = useSidebar();
+function MainNav() {
   const router = useRouter();
-
   return (
-    <Sidebar variant="inset" collapsible="icon">
-      <SidebarHeader>
-        <div className="transition-all duration-200 group-data-[collapsible=icon]:-ml-2 group-data-[collapsible=icon]:opacity-0">
-          <Logo />
-        </div>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarMenu>
-          {navItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                href={item.href}
-                asChild
-                isActive={pathname.startsWith(item.href)}
-                tooltip={{ children: item.label }}
-              >
-                <a href={item.href}>
-                  <item.icon />
-                  <span>{item.label}</span>
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarContent>
-    </Sidebar>
-  );
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Menu />
+          <span className="sr-only">Open menu</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        {navItems.map((item) => (
+          <DropdownMenuItem key={item.href} onClick={() => router.push(item.href)}>
+            <item.icon className="mr-2 h-4 w-4" />
+            <span>{item.label}</span>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SidebarProvider defaultOpen>
-      <MainSidebar />
-      <SidebarInset>
-        <header className="flex h-14 items-center justify-end gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
-            <SidebarTrigger className="mr-auto md:hidden" />
-            <UserNav />
-        </header>
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className='flex flex-col min-h-screen'>
+      <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-card px-4 sm:px-6">
+        <div className="flex items-center gap-2">
+          <div className='md:hidden'>
+             <MainNav />
+          </div>
+          <Logo />
+        </div>
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} className="text-muted-foreground transition-colors hover:text-foreground">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <UserNav />
+      </header>
+      <main className="flex-1 p-4 sm:p-6">{children}</main>
+    </div>
   );
 }
