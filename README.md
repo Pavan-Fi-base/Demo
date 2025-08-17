@@ -1,6 +1,6 @@
-# BranchBot
+# NGB Bank
 
-This is a banking application called BranchBot, built with Next.js in Firebase Studio.
+This is a banking application called NGB Bank, built with Next.js in Firebase Studio.
 
 ## Getting Started
 

@@ -14,7 +14,7 @@ export default function LocatorPage() {
     <div className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Branch & ATM Locator</h1>
-        <p className="text-muted-foreground">Find BranchBot locations near you.</p>
+        <p className="text-muted-foreground">Find NGB Bank locations near you.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -28,7 +28,7 @@ export default function LocatorPage() {
                     defaultZoom={12}
                     gestureHandling={'greedy'}
                     disableDefaultUI={true}
-                    mapId="branchbot_map"
+                    mapId="ngbbank_map"
                   >
                     {branches.map((branch) => (
                       <Marker key={branch.id} position={{ lat: branch.lat, lng: branch.lng }} />

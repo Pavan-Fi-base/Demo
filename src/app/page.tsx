@@ -11,7 +11,7 @@ export default function Home() {
             <div className="mx-auto mb-4">
               <Logo />
             </div>
-            <CardTitle className="text-3xl font-bold text-primary">Welcome to BranchBot</CardTitle>
+            <CardTitle className="text-3xl font-bold text-primary">Welcome to NGB Bank</CardTitle>
             <CardDescription>Your trusted digital banking partner</CardDescription>
           </CardHeader>
           <CardContent>

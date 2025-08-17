@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'BranchBot',
-  description: 'A modern banking experience by BranchBot',
+  title: 'NGB Bank',
+  description: 'A modern banking experience by NGB Bank',
 };
 
 export default function RootLayout({
